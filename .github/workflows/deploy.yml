@@ -32,12 +32,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Recuperar la última previsión descargada
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/snapshot.json
+          key: snapshot-${{ github.run_id }}
+          restore-keys: snapshot-
       - name: Descargar previsión (Open-Meteo)
         run: node scripts/fetch.mjs
         env:
           FORCE_ALL: ${{ inputs.force_all && '1' || '0' }}
       - name: Generar la web
         run: node scripts/build.mjs
+      - name: Guardar la previsión para el siguiente run
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/snapshot.json
+          key: snapshot-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

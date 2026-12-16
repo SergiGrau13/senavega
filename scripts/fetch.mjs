@@ -13,7 +13,8 @@ const hourUTC = now.getUTCHours();
 const MAXAGE = { cat: 50 * 60e3, rest: 170 * 60e3, mar: 350 * 60e3 }; // margen por si un run se retrasa
 
 let prev = { m: {} };
-try {
+try { prev = JSON.parse(fs.readFileSync('.cache/snapshot.json')); console.log('Snapshot de la caché:', prev.updated); } catch { }
+if (!prev.updated) try {
   const r = await fetch(`${SITE}/data/snapshot.json`, { cache: 'no-store' });
   if (r.ok) prev = await r.json();
   console.log('Snapshot anterior:', prev.updated, Object.keys(prev.m || {}).length, 'municipios');
