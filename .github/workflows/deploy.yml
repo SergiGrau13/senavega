@@ -19,8 +19,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  SITE_URL: https://sergigrau13.github.io/senavega
-  BASE_PATH: /senavega
+  SITE_URL: https://senavega.com
+  BASE_PATH: ""
 jobs:
   build:
     runs-on: ubuntu-latest

@@ -19,7 +19,7 @@ jobs:
           cat > s.mjs <<'JS'
           import { chromium } from 'playwright';
           const b = await chromium.launch();
-          const shots = [['https://sergigrau13.github.io/senavega/','home',390],['https://sergigrau13.github.io/senavega/','home_d',1440],['https://sergigrau13.github.io/senavega/viento/vilassar-de-mar/','muni',390],['https://sergigrau13.github.io/senavega/viento/vilassar-de-mar/','muni_d',1440],['https://sergigrau13.github.io/senavega/viento/tarifa/','tarifa_d',1440]];
+          const shots = [['https://senavega.com/','home',390],['https://senavega.com/','home_d',1440],['https://senavega.com/viento/vilassar-de-mar/','muni',390],['https://senavega.com/viento/vilassar-de-mar/','muni_d',1440],['https://senavega.com/viento/tarifa/','tarifa_d',1440]];
           for (const [u,n,w] of shots) {
             const p = await b.newPage({ viewport: { width: w, height: w>1000?900:844 } });
             p.on('pageerror', e => console.log('ERR', n, e.message));

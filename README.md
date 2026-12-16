@@ -16,6 +16,6 @@ npm run fetch   # datos reales de Open-Meteo
 npm run build   # genera dist/
 ```
 
-## Dominio propio
+## Dominio
 
-Para usar senavega.com: añade la variable `CNAME=senavega.com`, cambia `SITE_URL` a `https://senavega.com` y `BASE_PATH` a vacío en el workflow, y configura el DNS según la documentación de GitHub Pages.
+Publicada en https://senavega.com (GitHub Pages con dominio propio; DNS en Piensa Solutions con registros A a GitHub y CNAME de www).
