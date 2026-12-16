@@ -1,6 +1,8 @@
 name: Comprobar web en vivo
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -29,7 +31,8 @@ jobs:
           await b.close();
           JS
           node s.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: capturas
-          path: "*.png"
+      - name: Guardar capturas en la rama capturas
+        run: |
+          mkdir out && mv *.png out/ && cd out
+          git init -q && git checkout -q -b capturas && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm capturas
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas
