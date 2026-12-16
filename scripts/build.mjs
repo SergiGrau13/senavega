@@ -255,6 +255,8 @@ for (const m of munis) {
     <div class="acts"><a class="btn1" href="#prevision">Ver previsión completa ↓</a><button class="btn2" type="button" data-fav-toggle="${m.slug}" data-fav-name="${esc(m.name)}">★ Guardar</button></div>
     <div class="eyebrow nearh">Municipios de costa cercanos</div>
     <div class="near">${m.near.slice(0, 5).map(x => `<a class="nc" href="${u(`/viento/${x.o.slug}/`)}"><div><b>${esc(x.o.name)}</b><small>${Math.round(x.d)} km</small></div><div class="k"><span style="background:${col(x.o.a?.now?.ws)}">${r0(x.o.a?.now?.ws)} kn</span></div></a>`).join('')}</div>
+    <div class="eyebrow nearh">Dónde se navega cerca · 20 km</div>
+    ${navNear(m)}
     <p class="seolink">Mapa de viento en directo de ${nameOf(m)} y alrededores: ${nearTxt.join(', ')}. Ver todos los <a href="${u(`/region/${m.rslug}/#${slugify(m.prov)}`)}">municipios de costa de ${esc(m.prov)}</a>.</p>
   </aside>
 </div>
@@ -284,6 +286,21 @@ for (const m of munis) {
       { '@context': 'https://schema.org', '@type': 'Place', name: m.name, address: { '@type': 'PostalAddress', addressLocality: m.name, addressRegion: m.prov, addressCountry: 'ES' }, geo: { '@type': 'GeoCoordinates', latitude: m.clat, longitude: m.clon } },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }]
   }));
+}
+
+function navNear(m) {
+  const H = (o, i) => L.hh(o.a.hours[i].t);
+  const end = o => String(+H(o, o.a.today.best.b) + 1).padStart(2, '0');
+  const c = munis.filter(o => o !== m && o.a?.now).map(o => ({ o, d: dist(m, o) })).filter(x => x.d <= 20);
+  const now = c.filter(x => x.o.a.now.ok).sort((a, b) => b.o.a.now.ws - a.o.a.now.ws);
+  const later = c.filter(x => !x.o.a.now.ok && x.o.a.today.best && x.o.a.today.best.a > x.o.a.i0).sort((a, b) => a.o.a.today.best.a - b.o.a.today.best.a);
+  const row = (x, tag) => `<a class="nc nav" href="${u(`/viento/${x.o.slug}/`)}"><div><b>${esc(x.o.name)}</b><small>${Math.round(x.d)} km · ${dir16(x.o.a.now.wd)} · ${tag}</small></div><div class="k"><span style="background:${col(x.o.a.now.ws)}">${r0(x.o.a.now.ws)} kn</span></div></a>`;
+  let h = now.slice(0, 6).map(x => row(x, `<s class="okt">SE NAVEGA HASTA ${end(x.o)} H</s>`)).join('') + later.slice(0, 4).map(x => row(x, `<s class="okt later">DESDE ${H(x.o, x.o.a.today.best.a)} H</s>`)).join('');
+  if (!h) {
+    const far = munis.filter(o => o !== m && o.a?.now?.ok).map(o => ({ o, d: dist(m, o) })).sort((a, b) => a.d - b.d)[0];
+    h = `<p class="nonav">Ahora no se navega en 20 km a la redonda${m.a.now.ok ? ' (salvo aquí)' : ''}.${far ? ` El más cercano con viento es <a href="${u(`/viento/${far.o.slug}/`)}">${esc(far.o.name)}</a>, a ${Math.round(far.d)} km (${r0(far.o.a.now.ws)} kn).` : ''}</p>`;
+  }
+  return `<div class="near navl">${h}</div>`;
 }
 
 // REGIONES

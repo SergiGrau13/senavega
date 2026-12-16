@@ -164,3 +164,10 @@ h1.sec.big{font-size:40px;margin-top:12px}
 .featsrc button[hidden]{display:none}
 .featcol .live-card{margin-top:0}
 @media (min-width:1100px){.featsrc{margin-top:0}}
+.near.navl{flex-direction:column;overflow:visible}
+.nc.nav{width:auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px;border-color:rgba(198,244,50,.25)}
+.nc.nav .k{margin-top:0}
+.nc.nav small .okt{margin-left:2px}
+.okt.later{color:var(--kite);background:rgba(255,107,61,.12)}
+.nonav{font-size:13px;color:var(--mist);line-height:1.5;padding:10px 12px;border:1px dashed var(--line2);border-radius:14px}
+.nonav a{color:var(--foam);text-decoration:underline}
