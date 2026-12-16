@@ -12,9 +12,7 @@ const el = $('#lmap'), cv = $('#wcanvas');
 if (!LF || !el) throw new Error('Leaflet no disponible');
 
 const map = LF.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: innerWidth >= 1100 }).setView([M.lat + (innerWidth >= 1100 ? 0 : .02), M.lon - (innerWidth >= 1100 ? .12 : 0)], innerWidth >= 1100 ? 11 : 11);
-LF.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 16, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a> · Open-Meteo' }).addTo(map);
-map.createPane('labels'); map.getPane('labels').style.zIndex = 460; map.getPane('labels').style.pointerEvents = 'none';
-LF.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 16, pane: 'labels', opacity: .45 }).addTo(map);
+LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, className: 'darktiles', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · datos <a href="https://open-meteo.com/">Open-Meteo</a>' }).addTo(map);
 
 // ---------- estado ----------
 const A = L.analyse(R, M.orient, new Date(), M.ccaa);
