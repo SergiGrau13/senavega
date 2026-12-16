@@ -7,6 +7,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: DNS y HTTPS
+        run: |
+          dig +short senavega.com A; dig +short www.senavega.com
+          curl -sI http://senavega.com | head -5; curl -sI https://senavega.com | head -5 || true
       - name: Modelos Open-Meteo
         run: |
           curl -s "https://api.open-meteo.com/v1/forecast?latitude=41.4832&longitude=2.3842&hourly=wind_speed_10m&models=meteofrance_arome_france_hd,icon_eu,ecmwf_ifs025&wind_speed_unit=kn&timezone=Europe%2FMadrid&forecast_days=1" | head -c 700; echo
