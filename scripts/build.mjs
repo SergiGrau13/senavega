@@ -6,6 +6,7 @@ import * as topo from 'topojson-client';
 import * as d3 from 'd3-geo';
 import * as L from '../src/lib.mjs';
 import { GUIDES } from '../src/guides.mjs';
+import { makeSections, MODELTXT } from '../src/sections.mjs';
 const require = createRequire(import.meta.url);
 const dcp = require('./dcp.cjs');
 
@@ -47,7 +48,6 @@ const featured = (() => {
   return any[0] || byName['Vilassar de Mar'] || live[0];
 })();
 const updatedTxt = (() => { const d = new Date(snap.updated); return new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d); })();
-const MODELTXT = 'Open-Meteo · mejor modelo disponible (AROME, ICON, ECMWF)';
 
 // ---------- plantilla ----------
 const MARK = n => `<svg width="${n}" height="${n}" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#C6F432"/><path d="M16 6v19H8z" fill="#06141A"/><path d="M18 9c5 3 8 9 7 16h-7z" fill="#06141A" opacity=".55"/><path d="M6 28c3-2 6 2 9 0s6-2 9 0 4 1 4 0" stroke="#06141A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
@@ -110,29 +110,10 @@ const BUILD = NOW.getTime().toString(36);
 const ticker = () => `<div class="ticker" aria-label="Viento ahora en los spots con más viento"><div class="row"><span class="live">● AHORA</span>${[...live].sort((a, b) => b.a.now.ws - a.a.now.ws).slice(0, 16).map(m => `<a href="${u(`/viento/${m.slug}/`)}">${esc(m.name.toUpperCase())}<b>${r0(m.a.now.ws)} kn</b>${dir16(m.a.now.wd)}</a>`).join('')}</div></div>`;
 const chipM = m => `<a class="chip" href="${u(`/viento/${m.slug}/`)}"><i class="dot" style="background:${col(m.a?.now?.ws)}"></i>${esc(m.aliases.find(a => ['Pozo Izquierdo', 'El Médano', 'Corralejo', 'Costa Calma', 'Caleta de Famara', 'El Palmar', 'La Manga'].includes(a)) || m.name)} <b class="kn">${r0(m.a?.now?.ws)}</b></a>`;
 const nameOf = m => esc(m.name);
+const { liveCard, windowCard, sunCard, seaCard, daysBlock } = makeSections(BASE);
 const crumb = m => `<nav class="crumb" aria-label="Ruta"><a href="${u('/')}">INICIO</a> › <a href="${u(`/region/${m.rslug}/`)}">${esc(m.ccaa.toUpperCase())}</a> › ${esc(m.prov.toUpperCase())}</nav>`;
-const mdata = m => ({ id: m.id, name: m.name, slug: m.slug, lat: m.lat, lon: m.lon, orient: m.orient, ccaa: m.ccaa, raw: m.raw });
+const mdata = m => ({ id: m.id, name: m.name, slug: m.slug, lat: m.lat, lon: m.lon, orient: m.orient, ccaa: m.ccaa, prov: m.prov, raw: m.raw });
 
-function liveCard(m, { link = true, h = 'div' } = {}) {
-  const a = m.a; const n = a.now; const v = L.verdict(a);
-  return `<article class="card live-card" data-live="${m.id}">
-  <div class="live-head"><div><div class="crumb">${esc(m.ccaa.toUpperCase())} › ${esc(m.prov.toUpperCase())}</div><${h} class="spotname">${link ? `<a href="${u(`/viento/${m.slug}/`)}">${nameOf(m)}</a>` : nameOf(m)}</${h}><div class="upd">${m.orient != null ? `Playa orientada al ${dir16(m.orient)} (${m.orient}°)` : 'Costa'} · ${esc(MODELTXT)}</div></div><span class="badge">● ${hhNow(a)} H</span></div>
-  <div class="dialwrap" data-k="dial">${L.dial(n.ws, n.wg, n.wd, m.orient, 300, m.ccaa)}</div>
-  ${m.orient != null ? `<div class="maplegend center"><span><i class="dot" style="background:#3DDC97"></i> onshore</span><span><i class="dot" style="background:#FFC93C"></i> side-shore</span><span><i class="dot" style="background:#FF4D6D"></i> offshore (terral)</span></div>` : ''}
-  <div class="minis" data-k="minis">${L.liveMinis(a)}</div>
-  <div class="verdict v-${v.cls}" data-k="verdict"><div class="t"><b>${esc(v.t)}${v.cls === 'ok' ? ' ✓' : ''}</b>${n.sh ? `<span class="badge">${esc(L.SHORE_TXT[n.sh].split(' (')[0].toUpperCase())}</span>` : ''}</div><p>${esc(v.p)}</p>
-  <div class="sports">${L.sportsHtml(n.ws)}</div></div>
-  ${link ? `<a class="btn1 full" href="${u(`/viento/${m.slug}/`)}">Ver previsión y mapa de ${nameOf(m)} →</a>` : ''}
-</article>`;
-}
-const hhNow = a => L.hh(a.now.t);
-
-function windowCard(m) {
-  const w = m.a.today.best; const hs = m.a.hours;
-  if (!w) { const nb = m.a.days.find(d => d.best && d !== m.a.today); return `<div class="window none"><div><small>MEJOR VENTANA HOY</small><b>Sin ventana navegable</b><small>${nb ? `Próxima: ${nb.dow} ${L.hh(hs[nb.best.a].t)}–${String(+L.hh(hs[nb.best.b].t) + 1).padStart(2, '0')} h` : 'Sin ventanas en 5 días'}</small></div></div>`; }
-  const sel = hs.slice(w.a, w.b + 1); const avg = sel.reduce((s, h) => s + h.ws, 0) / sel.length;
-  return `<div class="window"><div><small>MEJOR VENTANA HOY</small><b>${L.hh(hs[w.a].t)}:00 – ${String(+L.hh(hs[w.b].t) + 1).padStart(2, '0')}:00</b><small>${esc(L.localWind(sel[0].wd, m.ccaa) || dir16(sel[0].wd))} ${dir16(sel[0].wd)} · ${w.n} h</small></div><div class="big">${r0(avg)}<u>kn medios</u></div></div>`;
-}
 function hourlyBlock(m, { title = true } = {}) {
   const a = m.a;
   const tabs = a.days.map((d, i) => `<button type="button" class="${i === a.days.indexOf(a.today) ? 'on' : ''}" data-day="${i}">${i === a.days.indexOf(a.today) ? 'Hoy' : d.dow + ' ' + d.dm.split(' ')[0]}</button>`).join('');
@@ -146,29 +127,6 @@ function hourlyBlock(m, { title = true } = {}) {
   <details class="dtable"><summary>Tabla de datos de hoy</summary><table><thead><tr><th>Hora</th><th>Viento (kn)</th><th>Rachas (kn)</th><th>Dirección</th><th>Navegable</th></tr></thead><tbody>${rows}</tbody></table></details>
   </div>`;
 }
-function sunCard(m) {
-  const s = m.a.today.sun || []; const h = m.a.now;
-  return `<div class="card sea"><div class="eyebrow">Sol y luz</div><div class="seagrid">
-  <div class="mini"><small>Amanecer</small><b>${s[0] ? s[0].slice(11, 16) : '–'}</b></div><div class="mini"><small>Atardecer</small><b>${s[1] ? s[1].slice(11, 16) : '–'}</b></div>
-  <div class="mini"><small>Nubes</small><b>${r0(h.cc)}<u>%</u></b></div><div class="mini"><small>Lluvia</small><b>${fmt1(h.pr)}<u>mm</u></b></div></div>
-  <div class="agree"><div class="eyebrow" style="margin-top:18px">Fiabilidad · acuerdo entre modelos</div><div data-k="agree"><p class="lead small">Comparando AROME, ICON-EU y ECMWF…</p></div></div></div>`;
-}
-function seaCard(m) {
-  const s = m.a.mar;
-  if (!s || s.wh == null) return `<div class="card sea"><div class="eyebrow">Estado del mar</div><p class="lead small" style="margin-top:10px">Sin cobertura del modelo marino en este punto.</p></div>`;
-  const ws = sizes => sizes;
-  const wet = L.wetsuit(s.sst); const feel = m.a.now.ta != null && m.a.now.ws != null ? Math.round(13.12 + .6215 * m.a.now.ta - 11.37 * Math.pow(m.a.now.ws * 1.852, .16) + .3965 * m.a.now.ta * Math.pow(m.a.now.ws * 1.852, .16)) : null;
-  return `<div class="card sea"><div class="eyebrow">Estado del mar · ahora</div>
-  <div class="seatop"><div class="wavebig"><b>${fmt1(s.wh)}</b><span>m de ola</span></div><svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M0 40 Q15 20 30 40 T60 40 T90 40 T120 40 V60 H0Z" fill="#33D1E0" opacity=".25"/><path d="M0 46 Q15 30 30 46 T60 46 T90 46 T120 46 V60 H0Z" fill="#33D1E0" opacity=".5"/><path d="M0 40 Q15 20 30 40 T60 40 T90 40 T120 40" stroke="#33D1E0" stroke-width="2" fill="none"/></svg></div>
-  <div class="seagrid"><div class="mini"><small>Periodo</small><b>${r0(s.wp)}<u>s</u></b></div><div class="mini"><small>Dirección ola</small><b>${dir16(s.wdir)}<u>${r0(s.wdir)}°</u></b></div>
-  <div class="mini"><small>Mar de fondo</small><b>${fmt1(s.sh)}<u>m · ${r0(s.sp)} s</u></b></div><div class="mini"><small>Agua</small><b>${fmt1(s.sst)}<u>°C</u></b></div></div>
-  <div class="eyebrow" style="margin-top:16px">Altura de ola · próximas 24 h</div><div class="wbars" data-k="waves" data-v="${esc(JSON.stringify(s.next))}"></div>
-  ${wet ? `<div class="neo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#33D1E0" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l2 5-3 2v11H9V10L6 8z"/></svg><span>Recomendado: <b>${esc(wet)}</b>.${feel != null ? ` Con ${r0(m.a.now.ws)} kn la sensación térmica fuera del agua es de ${feel} °C.` : ''}</span></div>` : ''}</div>`;
-}
-function daysBlock(m) {
-  return `<div class="hours"><span></span><div class="h"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div><span></span></div><div class="days" data-k="days">${L.dayRows(m.a)}</div>`;
-}
-
 // ---------- mapa de España (SVG) ----------
 const ATLAS = JSON.parse(fs.readFileSync('node_modules/es-atlas/es/autonomous_regions.json'));
 const border = topo.feature(ATLAS, ATLAS.objects.border);
@@ -218,17 +176,17 @@ const write = (p, html) => { files[p] = html; };
 <div class="quick">${famousList.slice(0, 7).filter(x => x.a).map(chipM).join('')}</div>
 <div class="stats"><div><b>${munis.length}</b><span>municipios de costa</span></div><div><b>4</b><span>modelos meteo</span></div><div><b>1 h</b><span>actualización</span></div></div>
 </div>
-${liveCard(m, { h: 'h2' })}
+<div class="featcol"><div class="featsrc" data-slot="src"><span>Destacado: donde mejor se navega ahora</span><button type="button" data-geo>Ver el mar más cercano a mí</button></div><div data-slot="live">${liveCard(m, { h: 'h2' })}</div></div>
 </div></div>
 
 <section><div class="wrap"><div class="eyebrow"><i></i>Hora a hora · destacado</div>
-<h2 class="sec">Viento hoy en <em>${nameOf(m)}</em></h2>
+<h2 class="sec">Viento hoy en <em data-slot="fname">${nameOf(m)}</em></h2>
 <p class="lead">Viento medio, rachas y dirección cada hora. La franja resaltada es la mejor ventana para navegar según intensidad, rachas, orientación de la playa y luz.</p>
-<div class="secgrid"><div class="c8">${hourlyBlock(m)}</div><div class="c4 side">${windowCard(m)}${sunCard(m)}</div></div></div></section>
+<div class="secgrid"><div class="c8">${hourlyBlock(m)}</div><div class="c4 side"><div data-slot="window">${windowCard(m)}</div><div data-slot="sun">${sunCard(m)}</div></div></div></div></section>
 
 <section><div class="wrap"><div class="eyebrow"><i></i>Próximos 5 días</div><h2 class="sec">¿Qué día <em>sopla más</em>?</h2>
-<p class="lead">Intensidad cada 3 horas en ${nameOf(m)}, con aviso automático de viento terral según la orientación de la playa.</p>
-<div class="secgrid"><div class="c7">${daysBlock(m)}</div><div class="c5">${seaCard(m)}</div></div></div></section>
+<p class="lead">Intensidad cada 3 horas en <span data-slot="fname">${nameOf(m)}</span>, con aviso automático de viento terral según la orientación de la playa.</p>
+<div class="secgrid"><div class="c7">${daysBlock(m)}</div><div class="c5" data-slot="sea">${seaCard(m)}</div></div></div></section>
 
 <section><div class="wrap"><div class="eyebrow"><i></i>Mapa de viento</div><h2 class="sec">España <em>sopla ahora</em></h2>
 <p class="lead">Viento actual en toda la costa: cada punto es un municipio con mar. Toca cualquiera para abrir su mapa y su previsión.</p>
@@ -366,8 +324,11 @@ for (const [p, html] of Object.entries(files)) { const f = path.join(OUT, p); fs
 fs.mkdirSync(`${OUT}/assets`, { recursive: true }); fs.mkdirSync(`${OUT}/data`, { recursive: true });
 fs.copyFileSync('src/lib.mjs', `${OUT}/assets/lib.js`);
 for (const f of ['app.js', 'map.js']) fs.copyFileSync(`src/${f}`, `${OUT}/assets/${f}`);
+fs.writeFileSync(`${OUT}/assets/sections.js`, fs.readFileSync('src/sections.mjs', 'utf8').replace("from './lib.mjs'", "from './lib.js'"));
 fs.writeFileSync(`${OUT}/assets/styles.css`, fs.readFileSync('src/styles.css', 'utf8') + '\n' + fs.readFileSync('src/extra.css', 'utf8'));
 fs.writeFileSync(`${OUT}/data/search.json`, JSON.stringify(search));
+fs.mkdirSync(`${OUT}/data/m`, { recursive: true });
+for (const m of munis) if (m.raw) fs.writeFileSync(`${OUT}/data/m/${m.slug}.json`, JSON.stringify({ ...mdata(m), prov: m.prov }));
 fs.copyFileSync('.cache/snapshot.json', `${OUT}/data/snapshot.json`);
 fs.writeFileSync(`${OUT}/.nojekyll`, '');
 if (process.env.CNAME) fs.writeFileSync(`${OUT}/CNAME`, process.env.CNAME);
