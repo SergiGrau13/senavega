@@ -1,0 +1,187 @@
+[
+{
+"spot": "Tarifa",
+"muni": "Tarifa",
+"about": "La capital europea del kite y el windsurf. El Levante (E) sopla fuerte y racheado, a menudo por encima de 25 kn; el Poniente (W) es más limpio y constante. Playas largas de arena: Los Lances, Valdevaqueros y Balneario."
+},
+{
+"spot": "Valdevaqueros",
+"muni": "Tarifa"
+},
+{
+"spot": "Los Lances",
+"muni": "Tarifa"
+},
+{
+"spot": "El Palmar",
+"muni": "Vejer de la Frontera",
+"about": "Playa abierta al suroeste en la Costa de la Luz, más conocida por el surf pero con buen kite y windsurf con Levante y Poniente."
+},
+{
+"spot": "Caños de Meca",
+"muni": "Barbate"
+},
+{
+"spot": "El Médano",
+"muni": "Granadilla de Abona",
+"about": "El spot de referencia de Tenerife. El alisio (NE) acelera en la costa sur y deja viento casi a diario de primavera a otoño. Zona de olas en la Cabezo y agua plana junto a la Montaña Roja."
+},
+{
+"spot": "Pozo Izquierdo",
+"muni": "Santa Lucía de Tirajana",
+"about": "Uno de los spots más ventosos del mundo y sede del mundial de windsurf. El alisio de verano supera con frecuencia los 30 kn. Solo para nivel avanzado."
+},
+{
+"spot": "Corralejo",
+"muni": "La Oliva",
+"about": "Norte de Fuerteventura, con lagunas de agua plana en las Grandes Playas y viento del NE casi todo el año."
+},
+{
+"spot": "Costa Calma",
+"muni": "Pájara",
+"about": "Sotavento de Fuerteventura: laguna enorme y alisio acelerado en verano. Escenario de la copa del mundo de freestyle."
+},
+{
+"spot": "Sotavento",
+"muni": "Pájara"
+},
+{
+"spot": "Caleta de Famara",
+"muni": "Teguise",
+"about": "Gran playa abierta al norte de Lanzarote, con olas y viento del NE. Corrientes fuertes: nivel medio-avanzado."
+},
+{
+"spot": "Sant Pere Pescador",
+"muni": "Sant Pere Pescador",
+"about": "La bahía de Roses recibe la Tramontana (N), que puede superar los 30 kn. En verano entra además una térmica de levante más suave. Playa de arena muy extensa."
+},
+{
+"spot": "Vilassar de Mar",
+"muni": "Vilassar de Mar",
+"about": "Playa abierta al sureste en el Maresme, a 20 minutos de Barcelona. Funciona con Llevant (E-ENE) en otoño e invierno y con Garbí (SW) térmico en verano. Fondo de arena junto al paseo."
+},
+{
+"spot": "Castelldefels",
+"muni": "Castelldefels",
+"about": "Playa larga y abierta al sur, la más popular cerca de Barcelona para kite y windsurf. Funciona con Garbí (SW) térmico en verano y con Llevant."
+},
+{
+"spot": "La Ràpita",
+"muni": "La Ràpita",
+"about": "Bahía de los Alfaques en el Delta del Ebro: agua plana y poco profunda, ideal para aprender. El Mestral (NW) sopla fuerte en otoño e invierno."
+},
+{
+"spot": "Delta del Ebro",
+"muni": "Deltebre"
+},
+{
+"spot": "Barcelona",
+"muni": "Barcelona"
+},
+{
+"spot": "La Manga",
+"muni": "San Javier",
+"about": "El Mar Menor ofrece agua plana y poco profunda, perfecta para iniciarse. Funciona con Levante y con la térmica de verano."
+},
+{
+"spot": "Ses Illetes",
+"muni": "Formentera"
+},
+{
+"spot": "Port de Pollença",
+"muni": "Pollença",
+"about": "Bahía protegida al norte de Mallorca con agua plana y viento térmico del NE en verano. Muy buena para aprender."
+},
+{
+"spot": "Ciutadella",
+"muni": "Ciutadella de Menorca"
+},
+{
+"spot": "Somo",
+"muni": "Ribamontán al Mar"
+},
+{
+"spot": "Mundaka",
+"muni": "Mundaka"
+},
+{
+"spot": "Valencia",
+"muni": "València"
+},
+{
+"spot": "Dénia",
+"muni": "Dénia"
+},
+{
+"spot": "Málaga",
+"muni": "Málaga"
+},
+{
+"spot": "Cádiz",
+"muni": "Cádiz"
+},
+{
+"spot": "Isla Cristina",
+"muni": "Isla Cristina"
+},
+{
+"spot": "A Coruña",
+"muni": "A Coruña"
+},
+{
+"spot": "Gijón",
+"muni": "Gijón"
+},
+{
+"spot": "Zarautz",
+"muni": "Zarautz"
+},
+{
+"spot": "Palma",
+"muni": "Palma"
+},
+{
+"spot": "Sant Antoni",
+"muni": "Sant Antoni de Portmany"
+},
+{
+"spot": "Alicante",
+"muni": "Alacant"
+},
+{
+"spot": "Vigo",
+"muni": "Vigo"
+},
+{
+"spot": "Roses",
+"muni": "Roses"
+},
+{
+"spot": "Elche",
+"muni": "Elx"
+},
+{
+"spot": "Jávea",
+"muni": "Xàbia"
+},
+{
+"spot": "Calpe",
+"muni": "Calp"
+},
+{
+"spot": "Villajoyosa",
+"muni": "la Vila Joiosa"
+},
+{
+"spot": "El Campello",
+"muni": "el Campello"
+},
+{
+"spot": "Alfaz del Pi",
+"muni": "l'Alfàs del Pi"
+},
+{
+"spot": "Sanxenxo",
+"muni": "Sanxenxo"
+}
+]

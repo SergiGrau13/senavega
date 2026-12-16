@@ -1,0 +1,19 @@
+{
+  "name": "senavega",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "municipios": "node scripts/build-municipios.mjs",
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "mock": "node scripts/mock.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "d3-path": "^3.1.1",
+    "es-atlas": "^0.6.0",
+    "spanish-cities-info": "^2.4.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

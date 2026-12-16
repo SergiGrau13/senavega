@@ -3,8 +3,14 @@ on:
   push:
     branches: [main]
   schedule:
+    # cada hora: Cataluña siempre; resto de la costa cuando la hora UTC es múltiplo de 3; mar cada 6 h
     - cron: "7 * * * *"
   workflow_dispatch:
+    inputs:
+      force_all:
+        description: "Descargar todos los municipios ahora"
+        type: boolean
+        default: false
 permissions:
   contents: read
   pages: write
@@ -12,16 +18,26 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+env:
+  SITE_URL: https://sergigrau13.github.io/senavega
+  BASE_PATH: /senavega
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Probar Open-Meteo
-        run: |
-          mkdir -p dist
-          curl -s "https://api.open-meteo.com/v1/forecast?latitude=41.4832,36.0464&longitude=2.3842,-5.7139&hourly=wind_speed_10m&wind_speed_unit=kn&forecast_days=1&timezone=auto" | head -c 600
-          echo "<h1>Se Navega</h1>" > dist/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Descargar previsión (Open-Meteo)
+        run: node scripts/fetch.mjs
+        env:
+          FORCE_ALL: ${{ inputs.force_all && '1' || '0' }}
+      - name: Generar la web
+        run: node scripts/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
