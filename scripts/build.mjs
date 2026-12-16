@@ -61,7 +61,7 @@ function page({ title, desc, path: p, body, jsonld = [], extraHead = '', cls = '
 <link rel="canonical" href="${abs(p)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${abs(p)}"><meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#06141A">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(MARK(34))}">
+<link rel="icon" href="${u('/favicon.ico')}" sizes="48x48"><link rel="icon" href="${u('/favicon.svg')}" type="image/svg+xml"><link rel="icon" href="${u('/favicon-32.png')}" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="${u('/apple-touch-icon.png')}"><link rel="manifest" href="${u('/site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${u('/assets/styles.css')}?v=${BUILD}">
@@ -348,6 +348,7 @@ fs.mkdirSync(`${OUT}/data/m`, { recursive: true });
 for (const m of munis) if (m.raw) fs.writeFileSync(`${OUT}/data/m/${m.slug}.json`, JSON.stringify({ ...mdata(m), prov: m.prov }));
 fs.copyFileSync('.cache/snapshot.json', `${OUT}/data/snapshot.json`);
 fs.writeFileSync(`${OUT}/.nojekyll`, '');
+for (const f of fs.readdirSync('src/static')) fs.copyFileSync(`src/static/${f}`, `${OUT}/${f}`);
 if (process.env.CNAME) fs.writeFileSync(`${OUT}/CNAME`, process.env.CNAME);
 const lastmod = NOW.toISOString();
 const urls = Object.keys(files).filter(p => p !== '/404.html').map(p => p.replace(/index\.html$/, ''));
