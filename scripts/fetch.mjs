@@ -5,7 +5,7 @@
 // El estado anterior se lee de la web publicada (data/snapshot.json), así no hace falta guardar datos en el repo.
 import fs from 'fs';
 
-const SITE = process.env.SITE_URL || 'https://sergigrau13.github.io/senavega';
+const SITE = process.env.SITE_URL || 'https://senavega.com';
 const FORCE = process.env.FORCE_ALL === '1';
 const munis = JSON.parse(fs.readFileSync('data/municipios.json'));
 const now = new Date();

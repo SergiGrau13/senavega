@@ -10,8 +10,8 @@ import { makeSections, MODELTXT } from '../src/sections.mjs';
 const require = createRequire(import.meta.url);
 const dcp = require('./dcp.cjs');
 
-const BASE = (process.env.BASE_PATH ?? '/senavega').replace(/\/$/, '');
-const SITE = (process.env.SITE_URL || 'https://sergigrau13.github.io/senavega').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://senavega.com').replace(/\/$/, '');
 const OUT = 'dist';
 const u = p => `${BASE}${p}`;
 const abs = p => `${SITE}${p}`;
