@@ -1,0 +1,36 @@
+name: Actualizar y publicar
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar Open-Meteo
+        run: |
+          mkdir -p dist
+          curl -s "https://api.open-meteo.com/v1/forecast?latitude=41.4832,36.0464&longitude=2.3842,-5.7139&hourly=wind_speed_10m&wind_speed_unit=kn&forecast_days=1&timezone=auto" | head -c 600
+          echo "<h1>Se Navega</h1>" > dist/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
