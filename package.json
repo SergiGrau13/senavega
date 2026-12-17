@@ -9,9 +9,13 @@
     "mock": "node scripts/mock.mjs"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "d3-geo": "^3.1.1",
     "d3-path": "^3.1.1",
     "es-atlas": "^0.6.0",
+    "leaflet": "^1.9.4",
     "spanish-cities-info": "^2.4.2",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"

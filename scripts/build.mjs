@@ -66,8 +66,7 @@ function page({ title, desc, path: p, body, jsonld = [], extraHead = '', cls = '
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${abs(p)}"><meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#06141A">
 <link rel="icon" href="${u('/favicon.ico')}" sizes="48x48"><link rel="icon" href="${u('/favicon.svg')}" type="image/svg+xml"><link rel="icon" href="${u('/favicon-32.png')}" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="${u('/apple-touch-icon.png')}"><link rel="manifest" href="${u('/site.webmanifest')}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="${u('/assets/fonts/bricolage-grotesque-latin-800-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u('/assets/styles.css')}?v=${BUILD}">
 ${extraHead}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
@@ -107,12 +106,13 @@ function footer() {
     <div><h4>Top spots</h4>${top.map(m => `<a href="${u(`/viento/${m.slug}/`)}">Viento en ${esc(m.aliases[0] && m.aliases[0] !== m.name && !m.famous ? m.aliases[0] : m.name)}</a>`).join('')}</div>
     <div><h4>Regiones</h4>${REG.map(r => `<a href="${u(`/region/${slugify(r)}/`)}">${esc(r)}</a>`).join('')}</div>
     <div><h4>Guías</h4>${GUIDES.map(g => `<a href="${u(`/guias/${g.slug}/`)}">${esc(g.short)}</a>`).join('')}</div>
-    <div><h4>Proyecto</h4><a href="${u('/mapa-viento-espana/')}">Mapa de viento de España</a><a href="${u('/municipios/')}">Todos los municipios</a><a href="${u('/guias/modelos-y-metodologia/')}">Modelos y metodología</a><a href="${u('/cookies/')}">Política de cookies</a><a href="#" data-cookies>Configurar cookies</a></div>
+    <div><h4>Proyecto</h4><a href="${u('/mapa-viento-espana/')}">Mapa de viento de España</a><a href="${u('/municipios/')}">Todos los municipios</a><a href="${u('/guias/modelos-y-metodologia/')}">Modelos y metodología</a><a href="${u('/aviso-legal/')}">Aviso legal</a><a href="${u('/privacidad/')}">Política de privacidad</a><a href="${u('/cookies/')}">Política de cookies</a><a href="#" data-cookies>Configurar cookies</a></div>
   </div></div>
   <div class="legal">Datos meteorológicos y marinos: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), con modelos AROME (Météo-France), ICON (DWD) y ECMWF. Mapas © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Límites municipales: IGN. Previsión orientativa: comprueba siempre las condiciones reales antes de entrar al agua. Actualizado ${esc(updatedTxt)}. © ${NOW.getFullYear()} Se Navega.</div>
 </footer>`;
 }
 const BUILD = NOW.getTime().toString(36);
+const TIT = { name: 'Sergi Grau Carreras', nif: '47868046D', email: 'info@maresmedigital.com' };
 
 // ---------- piezas ----------
 const ticker = () => `<div class="ticker" aria-label="Viento ahora en los spots con más viento"><div class="row"><span class="live">● AHORA</span>${[...live].sort((a, b) => b.a.now.ws - a.a.now.ws).slice(0, 16).map(m => `<a href="${u(`/viento/${m.slug}/`)}">${esc(m.name.toUpperCase())}<b>${r0(m.a.now.ws)} kn</b>${dir16(m.a.now.wd)}</a>`).join('')}</div></div>`;
@@ -288,7 +288,7 @@ for (const m of munis) {
     title: `¿Se navega hoy en ${m.name}? Viento y olas hora a hora | Se Navega`,
     desc: `${r0(n.ws)} kn de ${dir16(n.wd)}${lw ? ` (${lw})` : ''} con rachas de ${r0(n.wg)} en ${m.name}. Previsión de viento a 5 días, olas, agua y mejor ventana para kitesurf, windsurf y wingfoil.`,
     path: `/viento/${m.slug}/`, body, cls: 'mpage',
-    extraHead: `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script type="module" src="${u('/assets/map.js')}?v=${BUILD}"></script>`,
+    extraHead: `<link rel="stylesheet" href="${u('/assets/leaflet/leaflet.css')}"><script defer src="${u('/assets/leaflet/leaflet.js')}"></script><script type="module" src="${u('/assets/map.js')}?v=${BUILD}"></script>`,
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: abs('/') }, { '@type': 'ListItem', position: 2, name: m.ccaa, item: abs(`/region/${m.rslug}/`) }, { '@type': 'ListItem', position: 3, name: m.name, item: abs(`/viento/${m.slug}/`) }] },
       { '@context': 'https://schema.org', '@type': 'Place', name: m.name, address: { '@type': 'PostalAddress', addressLocality: m.name, addressRegion: m.prov, addressCountry: 'ES' }, geo: { '@type': 'GeoCoordinates', latitude: m.clat, longitude: m.clon } },
@@ -335,7 +335,7 @@ write('/guias/index.html', page({ title: 'Guías para leer el viento | Se Navega
 for (const g of GUIDES) write(`/guias/${g.slug}/index.html`, page({ title: `${g.title} | Se Navega`, desc: g.desc, path: `/guias/${g.slug}/`, body: `<main><article class="first guide-page"><div class="wrap narrow"><nav class="crumb"><a href="${u('/')}">INICIO</a> › <a href="${u('/guias/')}">GUÍAS</a></nav><div class="eyebrow" style="margin-top:14px">${esc(g.tag)}</div><h1 class="sec big">${esc(g.title)}</h1><p class="lead">${esc(g.desc)}</p><div class="prose">${g.html}</div><div class="cta small"><div><h2>¿Se navega hoy?</h2><p>Busca tu municipio y mira el viento hora a hora.</p></div><button class="btn" type="button" data-open-search>Buscar mi spot →</button></div></div></article></main>`, jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, inLanguage: 'es', publisher: { '@type': 'Organization', name: 'Se Navega' } }] }));
 // COOKIES
 write('/cookies/index.html', page({ title: 'Política de cookies | Se Navega', desc: 'Qué cookies usa Se Navega, para qué y cómo cambiar tu elección.', path: '/cookies/', body: `<main><article class="first"><div class="wrap narrow"><h1 class="sec big">Política de <em>cookies</em></h1><div class="prose">
-<p>Se Navega (senavega.com) usa cookies propias y de terceros solo para medir el uso de la web. No usamos cookies de publicidad.</p>
+<p>Se Navega (senavega.com), cuyo titular es ${TIT.name} (NIF ${TIT.nif}, ${TIT.email}), usa cookies de terceros solo para medir el uso de la web, y únicamente si las aceptas. No usamos cookies de publicidad. Consulta también la <a href="${u('/privacidad/')}">política de privacidad</a> y el <a href="${u('/aviso-legal/')}">aviso legal</a>.</p>
 <h2>Cookies de análisis (requieren tu consentimiento)</h2>
 <table><thead><tr><th>Cookie</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody>
 <tr><td>_ga</td><td>Google (Google Analytics)</td><td>Distinguir visitantes de forma anónima para contar visitas</td><td>2 años</td></tr>
@@ -347,6 +347,29 @@ write('/cookies/index.html', page({ title: 'Política de cookies | Se Navega', d
 <p>Puedes cambiar tu decisión cuando quieras desde <a href="#" data-cookies>Configurar cookies</a>, también disponible al pie de cada página. También puedes borrar las cookies desde los ajustes de tu navegador.</p>
 <p>Última actualización: ${NOW.toISOString().slice(0, 10).split('-').reverse().join('/')}.</p>
 </div></div></article></main>` }));
+// AVISO LEGAL Y PRIVACIDAD
+const legalPage = (path, title, desc, html) => write(`${path}index.html`, page({ title: `${title} | Se Navega`, desc, path, body: `<main><article class="first"><div class="wrap narrow"><h1 class="sec big">${title}</h1><div class="prose">${html}<p>Última actualización: ${NOW.toISOString().slice(0, 10).split('-').reverse().join('/')}.</p></div></div></article></main>` }));
+legalPage('/aviso-legal/', 'Aviso legal', 'Datos del titular y condiciones de uso de Se Navega.', `
+<h2>Titular</h2><p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que el sitio web senavega.com es titularidad de:</p>
+<ul><li><b>Titular:</b> ${TIT.name}</li><li><b>NIF:</b> ${TIT.nif}</li><li><b>Email de contacto:</b> <a href="mailto:${TIT.email}">${TIT.email}</a></li></ul>
+<h2>Objeto</h2><p>Se Navega ofrece de forma gratuita previsiones de viento y olas para la práctica de deportes de viento (kitesurf, windsurf, wingfoil y windfoil) en los municipios de costa de España.</p>
+<h2>Carácter orientativo de la información</h2><p>Las previsiones proceden de modelos meteorológicos numéricos a través de Open-Meteo y se muestran de forma automática. Son orientativas y pueden contener errores. Los indicadores como «Se navega», la mejor ventana o las tallas de material son estimaciones y no sustituyen la observación de las condiciones reales, el criterio propio ni las normas de cada playa. El titular no se responsabiliza de las decisiones que se tomen a partir de esta información ni de los daños que puedan derivarse de la práctica deportiva.</p>
+<h2>Propiedad intelectual</h2><p>El diseño, los textos propios, el logotipo y el código de la web pertenecen al titular. Los datos meteorológicos se ofrecen bajo licencia CC BY 4.0 de Open-Meteo, los mapas son © colaboradores de OpenStreetMap y los límites municipales proceden del Instituto Geográfico Nacional.</p>
+<h2>Enlaces</h2><p>La web incluye enlaces a sitios de terceros. El titular no se responsabiliza de su contenido.</p>
+<h2>Legislación aplicable</h2><p>Estas condiciones se rigen por la legislación española.</p>`);
+legalPage('/privacidad/', 'Política de privacidad', 'Cómo trata Se Navega los datos de sus visitantes.', `
+<h2>Responsable del tratamiento</h2><p>${TIT.name}, NIF ${TIT.nif}. Contacto: <a href="mailto:${TIT.email}">${TIT.email}</a>.</p>
+<h2>Qué datos tratamos</h2><p>Se Navega no tiene registro de usuarios ni formularios, y no recoge tu nombre ni tu email.</p>
+<ul>
+<li><b>Estadísticas de uso (Google Analytics, a través de Google Tag Manager):</b> solo si aceptas las cookies de análisis. Datos de navegación seudonimizados (páginas vistas, dispositivo, ubicación aproximada). Base legal: tu consentimiento, que puedes retirar en cualquier momento desde <a href="#" data-cookies>Configurar cookies</a>. Google puede tratar los datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD.</li>
+<li><b>Ubicación:</b> si das permiso a tu navegador, la web usa tu posición para mostrarte el municipio de costa más cercano. El cálculo se hace en tu dispositivo: tus coordenadas no se envían a ningún servidor.</li>
+<li><b>Favoritos y preferencias:</b> se guardan solo en tu navegador y no salen de tu dispositivo.</li>
+<li><b>Servicios técnicos necesarios:</b> para mostrar la web, tu navegador se conecta a GitHub Pages (alojamiento), a Open-Meteo (datos meteorológicos del mapa y de la comparación de modelos) y a los servidores de mapas de OpenStreetMap. Estos proveedores reciben tu dirección IP, como ocurre con cualquier web. Base legal: interés legítimo en prestar el servicio.</li>
+</ul>
+<h2>Conservación</h2><p>Los datos de Google Analytics se conservan durante el plazo configurado en la herramienta (máximo 14 meses). El resto de datos no los conserva el titular.</p>
+<h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:${TIT.email}">${TIT.email}</a>. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+<p>Más información sobre las cookies en la <a href="${u('/cookies/')}">política de cookies</a>.</p>`);
+
 // 404
 write('/404.html', page({ title: 'Página no encontrada | Se Navega', desc: 'Página no encontrada.', path: '/404.html', body: `<main><section class="first"><div class="wrap"><h1 class="sec big">Aquí no <em>sopla</em> nada</h1><p class="lead">No encontramos esta página. Busca tu municipio:</p><button class="search" type="button" data-open-search>${ICON_SEARCH('#4c6168')}<span>Busca tu municipio o playa…</span><span class="go">Buscar →</span></button></div></section></main>` }));
 
@@ -364,7 +387,15 @@ fs.mkdirSync(`${OUT}/assets`, { recursive: true }); fs.mkdirSync(`${OUT}/data`, 
 fs.copyFileSync('src/lib.mjs', `${OUT}/assets/lib.js`);
 for (const f of ['app.js', 'map.js']) fs.copyFileSync(`src/${f}`, `${OUT}/assets/${f}`);
 fs.writeFileSync(`${OUT}/assets/sections.js`, fs.readFileSync('src/sections.mjs', 'utf8').replace("from './lib.mjs'", "from './lib.js'"));
-fs.writeFileSync(`${OUT}/assets/styles.css`, fs.readFileSync('src/styles.css', 'utf8') + '\n' + fs.readFileSync('src/extra.css', 'utf8'));
+const FONTS = [['Bricolage Grotesque', 'bricolage-grotesque', [500, 700, 800]], ['Inter', 'inter', [400, 500, 600, 700]], ['JetBrains Mono', 'jetbrains-mono', [500, 700, 800]]];
+fs.mkdirSync(`${OUT}/assets/fonts`, { recursive: true }); fs.mkdirSync(`${OUT}/assets/leaflet`, { recursive: true });
+let fontCss = '';
+for (const [fam, id, ws] of FONTS) for (const w of ws) for (const [sub, range] of [['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'], ['latin-ext', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF']]) {
+  const f = `${id}-${sub}-${w}-normal.woff2`; fs.copyFileSync(`node_modules/@fontsource/${id}/files/${f}`, `${OUT}/assets/fonts/${f}`);
+  fontCss += `@font-face{font-family:'${fam}';font-style:normal;font-weight:${w};font-display:swap;src:url(fonts/${f}) format('woff2');unicode-range:${range}}\n`;
+}
+for (const f of ['leaflet.js', 'leaflet.css']) fs.copyFileSync(`node_modules/leaflet/dist/${f}`, `${OUT}/assets/leaflet/${f}`);
+fs.writeFileSync(`${OUT}/assets/styles.css`, fontCss + fs.readFileSync('src/styles.css', 'utf8') + '\n' + fs.readFileSync('src/extra.css', 'utf8'));
 fs.writeFileSync(`${OUT}/data/search.json`, JSON.stringify(search));
 fs.mkdirSync(`${OUT}/data/m`, { recursive: true });
 for (const m of munis) if (m.raw) fs.writeFileSync(`${OUT}/data/m/${m.slug}.json`, JSON.stringify({ ...mdata(m), prov: m.prov }));
