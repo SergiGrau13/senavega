@@ -55,6 +55,9 @@ const ICON_SEARCH = c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="
 function page({ title, desc, path: p, body, jsonld = [], extraHead = '', cls = '' }) {
   return `<!DOCTYPE html>
 <html lang="es"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57GPNTHZ');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -68,6 +71,9 @@ function page({ title, desc, path: p, body, jsonld = [], extraHead = '', cls = '
 ${extraHead}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head><body class="${cls}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57GPNTHZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="top">
   <a class="logo" href="${u('/')}" aria-label="Se Navega, inicio">${MARK(34)}se<b>navega</b></a>
   <nav class="main" aria-label="Principal"><a href="${u('/')}">Previsión</a><a href="${u('/mapa-viento-espana/')}">Mapa de viento</a><a href="${u('/municipios/')}">Municipios</a><a href="${u('/guias/')}">Guías</a></nav>
