@@ -55,6 +55,7 @@ const ICON_SEARCH = c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="
 function page({ title, desc, path: p, body, jsonld = [], extraHead = '', cls = '' }) {
   return `<!DOCTYPE html>
 <html lang="es"><head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('sn-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W6779B9P');</script>
 <!-- End Google Tag Manager -->
@@ -93,6 +94,7 @@ ${footer()}
     <div id="sres" class="sres"></div>
   </div>
 </div>
+<div class="cookies" id="cookies" hidden role="dialog" aria-label="Cookies" aria-live="polite"><p>Usamos cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas usan. Solo se activan si las aceptas. <a href="${u('/cookies/')}">Más información</a></p><div class="cbtns"><button type="button" data-consent="denied">Rechazar</button><button type="button" data-consent="granted">Aceptar</button></div></div>
 <script>window.SN={base:${JSON.stringify(BASE)},v:${JSON.stringify(BUILD)}};</script>
 <script type="module" src="${u('/assets/app.js')}?v=${BUILD}"></script>
 </body></html>`;
@@ -105,7 +107,7 @@ function footer() {
     <div><h4>Top spots</h4>${top.map(m => `<a href="${u(`/viento/${m.slug}/`)}">Viento en ${esc(m.aliases[0] && m.aliases[0] !== m.name && !m.famous ? m.aliases[0] : m.name)}</a>`).join('')}</div>
     <div><h4>Regiones</h4>${REG.map(r => `<a href="${u(`/region/${slugify(r)}/`)}">${esc(r)}</a>`).join('')}</div>
     <div><h4>Guías</h4>${GUIDES.map(g => `<a href="${u(`/guias/${g.slug}/`)}">${esc(g.short)}</a>`).join('')}</div>
-    <div><h4>Proyecto</h4><a href="${u('/mapa-viento-espana/')}">Mapa de viento de España</a><a href="${u('/municipios/')}">Todos los municipios</a><a href="${u('/guias/modelos-y-metodologia/')}">Modelos y metodología</a></div>
+    <div><h4>Proyecto</h4><a href="${u('/mapa-viento-espana/')}">Mapa de viento de España</a><a href="${u('/municipios/')}">Todos los municipios</a><a href="${u('/guias/modelos-y-metodologia/')}">Modelos y metodología</a><a href="${u('/cookies/')}">Política de cookies</a><a href="#" data-cookies>Configurar cookies</a></div>
   </div></div>
   <div class="legal">Datos meteorológicos y marinos: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), con modelos AROME (Météo-France), ICON (DWD) y ECMWF. Mapas © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Límites municipales: IGN. Previsión orientativa: comprueba siempre las condiciones reales antes de entrar al agua. Actualizado ${esc(updatedTxt)}. © ${NOW.getFullYear()} Se Navega.</div>
 </footer>`;
@@ -331,6 +333,20 @@ write('/municipios/index.html', page({ title: 'Todos los municipios de costa de 
 // GUÍAS
 write('/guias/index.html', page({ title: 'Guías para leer el viento | Se Navega', desc: 'Guías para entender la previsión de viento y olas y elegir material de kitesurf, windsurf y wingfoil.', path: '/guias/', body: `<main><section class="first"><div class="wrap"><h1 class="sec big">Guías para <em>leer el viento</em></h1><div class="guides">${GUIDES.map(guideCard).join('')}</div></div></section></main>` }));
 for (const g of GUIDES) write(`/guias/${g.slug}/index.html`, page({ title: `${g.title} | Se Navega`, desc: g.desc, path: `/guias/${g.slug}/`, body: `<main><article class="first guide-page"><div class="wrap narrow"><nav class="crumb"><a href="${u('/')}">INICIO</a> › <a href="${u('/guias/')}">GUÍAS</a></nav><div class="eyebrow" style="margin-top:14px">${esc(g.tag)}</div><h1 class="sec big">${esc(g.title)}</h1><p class="lead">${esc(g.desc)}</p><div class="prose">${g.html}</div><div class="cta small"><div><h2>¿Se navega hoy?</h2><p>Busca tu municipio y mira el viento hora a hora.</p></div><button class="btn" type="button" data-open-search>Buscar mi spot →</button></div></div></article></main>`, jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, inLanguage: 'es', publisher: { '@type': 'Organization', name: 'Se Navega' } }] }));
+// COOKIES
+write('/cookies/index.html', page({ title: 'Política de cookies | Se Navega', desc: 'Qué cookies usa Se Navega, para qué y cómo cambiar tu elección.', path: '/cookies/', body: `<main><article class="first"><div class="wrap narrow"><h1 class="sec big">Política de <em>cookies</em></h1><div class="prose">
+<p>Se Navega (senavega.com) usa cookies propias y de terceros solo para medir el uso de la web. No usamos cookies de publicidad.</p>
+<h2>Cookies de análisis (requieren tu consentimiento)</h2>
+<table><thead><tr><th>Cookie</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody>
+<tr><td>_ga</td><td>Google (Google Analytics)</td><td>Distinguir visitantes de forma anónima para contar visitas</td><td>2 años</td></tr>
+<tr><td>_ga_*</td><td>Google (Google Analytics)</td><td>Mantener el estado de la sesión</td><td>2 años</td></tr></tbody></table>
+<p>Estas cookies solo se instalan si pulsas «Aceptar» en el aviso de cookies. Si las rechazas, Google Analytics no guarda cookies en tu dispositivo. Google puede tratar los datos fuera del Espacio Económico Europeo; más información en la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>.</p>
+<h2>Almacenamiento técnico (no requiere consentimiento)</h2>
+<p>La web guarda en tu navegador tus spots favoritos, tus búsquedas recientes, la zona detectada por tu ubicación y tu elección sobre las cookies. Estos datos no salen de tu dispositivo y sirven solo para que la web funcione como esperas.</p>
+<h2>Cómo cambiar tu elección</h2>
+<p>Puedes cambiar tu decisión cuando quieras desde <a href="#" data-cookies>Configurar cookies</a>, también disponible al pie de cada página. También puedes borrar las cookies desde los ajustes de tu navegador.</p>
+<p>Última actualización: ${NOW.toISOString().slice(0, 10).split('-').reverse().join('/')}.</p>
+</div></div></article></main>` }));
 // 404
 write('/404.html', page({ title: 'Página no encontrada | Se Navega', desc: 'Página no encontrada.', path: '/404.html', body: `<main><section class="first"><div class="wrap"><h1 class="sec big">Aquí no <em>sopla</em> nada</h1><p class="lead">No encontramos esta página. Busca tu municipio:</p><button class="search" type="button" data-open-search>${ICON_SEARCH('#4c6168')}<span>Busca tu municipio o playa…</span><span class="go">Buscar →</span></button></div></section></main>` }));
 

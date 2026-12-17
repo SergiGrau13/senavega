@@ -209,3 +209,13 @@ if (document.body.classList.contains('home') && DATA?.m) {
     fallback(); geo(false);
   })();
 }
+
+// ---------- consentimiento de cookies (modo de consentimiento de Google) ----------
+{
+  const box = $('#cookies');
+  const set = v => { try { localStorage.setItem('sn-consent', v); } catch { } if (window.gtag) gtag('consent', 'update', { analytics_storage: v }); box.hidden = true; if (v === 'granted') (window.dataLayer = window.dataLayer || []).push({ event: 'consent_granted' }); };
+  let cur = null; try { cur = localStorage.getItem('sn-consent'); } catch { }
+  if (box && !cur) box.hidden = false;
+  $$('[data-consent]').forEach(b => b.addEventListener('click', () => set(b.dataset.consent)));
+  $$('[data-cookies]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); box.hidden = false; }));
+}
