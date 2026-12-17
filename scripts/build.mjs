@@ -108,7 +108,7 @@ function footer() {
     <div><h4>Guías</h4>${GUIDES.map(g => `<a href="${u(`/guias/${g.slug}/`)}">${esc(g.short)}</a>`).join('')}</div>
     <div><h4>Proyecto</h4><a href="${u('/mapa-viento-espana/')}">Mapa de viento de España</a><a href="${u('/municipios/')}">Todos los municipios</a><a href="${u('/guias/modelos-y-metodologia/')}">Modelos y metodología</a><a href="${u('/aviso-legal/')}">Aviso legal</a><a href="${u('/privacidad/')}">Política de privacidad</a><a href="${u('/cookies/')}">Política de cookies</a><a href="#" data-cookies>Configurar cookies</a></div>
   </div></div>
-  <div class="legal">Datos meteorológicos y marinos: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), con modelos AROME (Météo-France), ICON (DWD) y ECMWF. Mapas © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Límites municipales: IGN. Previsión orientativa: comprueba siempre las condiciones reales antes de entrar al agua. Actualizado ${esc(updatedTxt)}. © ${NOW.getFullYear()} Se Navega.</div>
+  <div class="legal">Datos meteorológicos y marinos: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0), con modelos AROME (Météo-France), ICON (DWD) y ECMWF. Mapas © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Límites municipales: IGN. Previsión orientativa: comprueba siempre las condiciones reales antes de entrar al agua. Actualizado ${esc(updatedTxt)}. © ${NOW.getFullYear()} Se Navega.<span class="devby">Web desarrollada por <a href="https://maresmedigital.com/">Maresme Digital</a></span></div>
 </footer>`;
 }
 const BUILD = NOW.getTime().toString(36);

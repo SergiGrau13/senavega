@@ -178,3 +178,4 @@ h1.sec.big{font-size:40px;margin-top:12px}
 .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .cbtns button{padding:12px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line2);color:var(--foam)}
 .cbtns button[data-consent="granted"]{background:var(--foam);color:var(--abyss);border-color:var(--foam)}
+.devby{display:block;margin-top:10px;color:var(--mist)}.devby a{color:var(--foam);font-weight:600}
