@@ -112,7 +112,7 @@ function footer() {
 </footer>`;
 }
 const BUILD = NOW.getTime().toString(36);
-const TIT = { name: 'Sergi Grau Carreras', nif: '47868046D', email: 'info@maresmedigital.com' };
+const TIT = { name: 'Sergi Grau Carreras', nif: '47868046D', email: 'info@maresmedigital.com', addr: 'C/ Enric Granados 29, bajos 2, 08340 Vilassar de Mar (Barcelona)' };
 
 // ---------- piezas ----------
 const ticker = () => `<div class="ticker" aria-label="Viento ahora en los spots con más viento"><div class="row"><span class="live">● AHORA</span>${[...live].sort((a, b) => b.a.now.ws - a.a.now.ws).slice(0, 16).map(m => `<a href="${u(`/viento/${m.slug}/`)}">${esc(m.name.toUpperCase())}<b>${r0(m.a.now.ws)} kn</b>${dir16(m.a.now.wd)}</a>`).join('')}</div></div>`;
@@ -351,14 +351,14 @@ write('/cookies/index.html', page({ title: 'Política de cookies | Se Navega', d
 const legalPage = (path, title, desc, html) => write(`${path}index.html`, page({ title: `${title} | Se Navega`, desc, path, body: `<main><article class="first"><div class="wrap narrow"><h1 class="sec big">${title}</h1><div class="prose">${html}<p>Última actualización: ${NOW.toISOString().slice(0, 10).split('-').reverse().join('/')}.</p></div></div></article></main>` }));
 legalPage('/aviso-legal/', 'Aviso legal', 'Datos del titular y condiciones de uso de Se Navega.', `
 <h2>Titular</h2><p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que el sitio web senavega.com es titularidad de:</p>
-<ul><li><b>Titular:</b> ${TIT.name}</li><li><b>NIF:</b> ${TIT.nif}</li><li><b>Email de contacto:</b> <a href="mailto:${TIT.email}">${TIT.email}</a></li></ul>
+<ul><li><b>Titular:</b> ${TIT.name}</li><li><b>NIF:</b> ${TIT.nif}</li><li><b>Domicilio:</b> ${TIT.addr}</li><li><b>Email de contacto:</b> <a href="mailto:${TIT.email}">${TIT.email}</a></li></ul>
 <h2>Objeto</h2><p>Se Navega ofrece de forma gratuita previsiones de viento y olas para la práctica de deportes de viento (kitesurf, windsurf, wingfoil y windfoil) en los municipios de costa de España.</p>
 <h2>Carácter orientativo de la información</h2><p>Las previsiones proceden de modelos meteorológicos numéricos a través de Open-Meteo y se muestran de forma automática. Son orientativas y pueden contener errores. Los indicadores como «Se navega», la mejor ventana o las tallas de material son estimaciones y no sustituyen la observación de las condiciones reales, el criterio propio ni las normas de cada playa. El titular no se responsabiliza de las decisiones que se tomen a partir de esta información ni de los daños que puedan derivarse de la práctica deportiva.</p>
 <h2>Propiedad intelectual</h2><p>El diseño, los textos propios, el logotipo y el código de la web pertenecen al titular. Los datos meteorológicos se ofrecen bajo licencia CC BY 4.0 de Open-Meteo, los mapas son © colaboradores de OpenStreetMap y los límites municipales proceden del Instituto Geográfico Nacional.</p>
 <h2>Enlaces</h2><p>La web incluye enlaces a sitios de terceros. El titular no se responsabiliza de su contenido.</p>
 <h2>Legislación aplicable</h2><p>Estas condiciones se rigen por la legislación española.</p>`);
 legalPage('/privacidad/', 'Política de privacidad', 'Cómo trata Se Navega los datos de sus visitantes.', `
-<h2>Responsable del tratamiento</h2><p>${TIT.name}, NIF ${TIT.nif}. Contacto: <a href="mailto:${TIT.email}">${TIT.email}</a>.</p>
+<h2>Responsable del tratamiento</h2><p>${TIT.name}, NIF ${TIT.nif}, con domicilio en ${TIT.addr}. Contacto: <a href="mailto:${TIT.email}">${TIT.email}</a>.</p>
 <h2>Qué datos tratamos</h2><p>Se Navega no tiene registro de usuarios ni formularios, y no recoge tu nombre ni tu email.</p>
 <ul>
 <li><b>Estadísticas de uso (Google Analytics, a través de Google Tag Manager):</b> solo si aceptas las cookies de análisis. Datos de navegación seudonimizados (páginas vistas, dispositivo, ubicación aproximada). Base legal: tu consentimiento, que puedes retirar en cualquier momento desde <a href="#" data-cookies>Configurar cookies</a>. Google puede tratar los datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD.</li>
