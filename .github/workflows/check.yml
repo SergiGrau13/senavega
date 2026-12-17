@@ -32,6 +32,15 @@ jobs:
             await p.screenshot({ path: `${n}.png` }); await p.screenshot({ path: `${n}_full.png`, fullPage: true });
             if (n==='muni') { await p.click('#searchbtn'); await p.fill('#sq','vilas'); await p.waitForTimeout(1500); await p.screenshot({ path: 'search.png' }); }
           }
+          { const p = await b.newPage(); const hits = [];
+            p.on('request', r => { const u = r.url(); if (/google-analytics\.com\/(g|j)\/collect|googletagmanager\.com\/(gtm|gtag)/.test(u)) hits.push(u.slice(0, 160)); });
+            await p.goto('https://senavega.com/?ga=' + Date.now(), { waitUntil: 'networkidle' }); await p.waitForTimeout(3000);
+            console.log('GA antes de aceptar:', hits.length, JSON.stringify(hits));
+            console.log('cookies antes:', (await p.context().cookies()).map(c => c.name).join(','));
+            hits.length = 0; await p.click('[data-consent="granted"]'); await p.waitForTimeout(1500);
+            await p.goto('https://senavega.com/viento/tarifa/', { waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
+            console.log('GA despues de aceptar:', hits.length, JSON.stringify(hits));
+            console.log('cookies despues:', (await p.context().cookies()).map(c => c.name).join(',')); }
           await b.close();
           JS
           node s.mjs
