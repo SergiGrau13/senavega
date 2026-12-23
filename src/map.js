@@ -12,7 +12,20 @@ const el = $('#lmap'), cv = $('#wcanvas');
 if (!LF || !el) throw new Error('Leaflet no disponible');
 
 const map = LF.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: innerWidth >= 1100 }).setView([M.lat + (innerWidth >= 1100 ? 0 : .02), M.lon - (innerWidth >= 1100 ? .12 : 0)], innerWidth >= 1100 ? 11 : 11);
-LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, className: 'darktiles', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · datos <a href="https://open-meteo.com/">Open-Meteo</a>' }).addTo(map);
+const ATT = { osm: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', om: 'datos <a href="https://open-meteo.com/">Open-Meteo</a>' };
+const BASES = {
+  mapa: LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'darktiles', attribution: `${ATT.osm} · ${ATT.om}` }),
+  sat: LF.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}', { maxZoom: 19, maxNativeZoom: 19, className: 'sattiles', attribution: `Ortofoto PNOA cedida por © <a href="https://www.ign.es">Instituto Geográfico Nacional</a> · ${ATT.om}` })
+};
+map.createPane('chart'); map.getPane('chart').style.zIndex = 420;
+const CHART = LF.layerGroup([
+  LF.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', { pane: 'chart', layers: 'emodnet:mean_multicolour', format: 'image/png', transparent: true, version: '1.1.1', opacity: .55, className: 'bathy', attribution: 'Batimetría <a href="https://emodnet.ec.europa.eu/en/bathymetry">EMODnet</a>' }),
+  LF.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', { pane: 'chart', layers: 'emodnet:contours', format: 'image/png', transparent: true, version: '1.1.1', opacity: .9 }),
+  LF.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { pane: 'chart', maxZoom: 18, attribution: 'Balizas © <a href="https://www.openseamap.org">OpenSeaMap</a>' })
+]);
+const pref = (() => { try { return JSON.parse(localStorage.getItem('sn-maplayers')) || {}; } catch { return {}; } })();
+let base = BASES[pref.base] ? pref.base : 'mapa', chartOn = !!pref.chart;
+BASES[base].addTo(map); if (chartOn) CHART.addTo(map);
 
 // ---------- estado ----------
 const A = L.analyse(R, M.orient, new Date(), M.ccaa);
@@ -122,6 +135,15 @@ $('#play').addEventListener('click', e => {
   b.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="#06141A"/></svg>'; b.setAttribute('aria-label', 'Pausa');
   timer = setInterval(() => setHour(k + 1 >= N ? A.i0 : k + 1), 700);
 });
+
+// ---------- fondo y carta náutica ----------
+const lp = $('#lpanel');
+const saveL = () => { try { localStorage.setItem('sn-maplayers', JSON.stringify({ base, chart: chartOn })); } catch { } };
+const syncL = () => { $$('[data-base]').forEach(b => b.classList.toggle('on', b.dataset.base === base)); const c = $('[data-chart]'); if (c) { c.classList.toggle('on', chartOn); c.setAttribute('aria-pressed', chartOn); } $('#chartlegend')?.toggleAttribute('hidden', !chartOn); el.classList.toggle('is-sat', base === 'sat'); };
+$('#lbtn')?.addEventListener('click', () => { lp.hidden = !lp.hidden; $('#lbtn').setAttribute('aria-expanded', !lp.hidden); });
+$$('[data-base]').forEach(b => b.addEventListener('click', () => { if (b.dataset.base === base) return; map.removeLayer(BASES[base]); base = b.dataset.base; BASES[base].addTo(map); saveL(); syncL(); }));
+$('[data-chart]')?.addEventListener('click', () => { chartOn = !chartOn; chartOn ? CHART.addTo(map) : map.removeLayer(CHART); saveL(); syncL(); });
+syncL();
 
 // ---------- capas ----------
 const LG = { ws: ['kn', '35'], wg: ['kn', '35'], wh: ['m', '3'], sst: ['°C', '26'] };

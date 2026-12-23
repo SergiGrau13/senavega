@@ -32,6 +32,12 @@ jobs:
             await p.screenshot({ path: `${n}.png` }); await p.screenshot({ path: `${n}_full.png`, fullPage: true });
             if (n==='muni') { await p.click('#searchbtn'); await p.fill('#sq','vilas'); await p.waitForTimeout(1500); await p.screenshot({ path: 'search.png' }); }
           }
+          for (const [n, w] of [['capas_m', 390], ['capas_d', 1440]]) { const p = await b.newPage({ viewport: { width: w, height: w > 1000 ? 900 : 844 } });
+            p.on('pageerror', e => console.log('ERR', n, e.message)); p.on('requestfailed', r => { if (/ign\.es|emodnet|openseamap/.test(r.url())) console.log('FAIL', n, r.url().slice(0, 120), r.failure()?.errorText); });
+            p.on('response', r => { if (/ign\.es|emodnet|openseamap/.test(r.url()) && r.status() >= 400) console.log('HTTP', n, r.status(), r.url().slice(0, 120)); });
+            await p.goto('https://senavega.com/viento/tarifa/?l=' + Date.now(), { waitUntil: 'networkidle' }); await p.click('[data-consent="denied"]').catch(() => {});
+            await p.click('#lbtn'); await p.click('[data-base="sat"]'); await p.click('[data-chart]'); await p.waitForTimeout(6000);
+            await p.screenshot({ path: `${n}.png` }); await p.click('#lbtn'); await p.waitForTimeout(500); await p.screenshot({ path: `${n}_closed.png` }); }
           { const p = await b.newPage(); const hits = [];
             p.on('request', r => { const u = r.url(); if (/google-analytics\.com\/(g|j)\/collect|googletagmanager\.com\/(gtm|gtag)/.test(u)) hits.push(u.slice(0, 160)); });
             await p.goto('https://senavega.com/?ga=' + Date.now(), { waitUntil: 'networkidle' }); await p.waitForTimeout(3000);

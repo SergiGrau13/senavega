@@ -179,3 +179,28 @@ h1.sec.big{font-size:40px;margin-top:12px}
 .cbtns button{padding:12px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line2);color:var(--foam)}
 .cbtns button[data-consent="granted"]{background:var(--foam);color:var(--abyss);border-color:var(--foam)}
 .devby{display:block;margin-top:10px;color:var(--mist)}.devby a{color:var(--foam);font-weight:600}
+
+/* fondo satélite y carta náutica */
+.mpage .lbtn{top:290px;right:12px;width:40px;height:40px;display:grid;place-items:center}
+.mpage .locate{top:338px}
+.lbtn[aria-expanded="true"]{border-color:var(--lime)}
+.lpanel{top:12px;right:62px;width:250px;padding:14px;z-index:700!important}
+.lpanel[hidden]{display:none}
+.lbases{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lbases button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:12px;border:1px solid var(--line2);font-size:12.5px;font-weight:600}
+.lbases button.on{border-color:var(--lime);color:var(--lime)}
+.th{display:block;width:100%;height:46px;border-radius:8px}
+.th-map{background:linear-gradient(135deg,#1d3d47 0 45%,#0b1d24 45%),#0b1d24}
+.th-sat{background:radial-gradient(circle at 30% 30%,#8a9a6a,#3f5a3a 40%,transparent 41%),linear-gradient(135deg,#6b7a4f 0 40%,#d9c9a0 40% 48%,#2a5f78 48%)}
+.ltoggle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);text-align:left}
+.ltoggle b{display:block;font-size:13.5px}.ltoggle small{display:block;font-size:11px;color:var(--mist);margin-top:2px;line-height:1.35}
+.ltoggle i{width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,.15);position:relative;flex:none}
+.ltoggle i::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--foam);transition:left .15s}
+.ltoggle.on{border-color:var(--cyan)}.ltoggle.on i{background:var(--cyan)}.ltoggle.on i::after{left:19px;background:#06141A}
+.chartlegend{margin-top:10px}.chartlegend[hidden]{display:none}
+.dbar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f3f0c4,#b9e3c6,#7fc7d9,#4a95c4,#2a5b9c)}
+.dlab{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:9px;color:var(--mist);margin-top:4px}
+.chartlegend p{font-size:10.5px;color:var(--mist);margin-top:8px;line-height:1.4}
+.sattiles{filter:saturate(.9) brightness(.88)}
+.is-sat .mkn{text-shadow:0 0 4px #000,0 0 4px #000,0 0 3px #000}
+@media (min-width:1100px){.mpage .lbtn{top:392px;right:24px}.mpage .locate{top:440px}.lpanel{top:20px;right:76px;width:280px}}
