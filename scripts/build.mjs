@@ -254,7 +254,7 @@ for (const m of munis) {
     <div class="lbases"><button type="button" data-base="mapa"><span class="th th-map"></span>Mapa</button><button type="button" data-base="sat"><span class="th th-sat"></span>Satélite</button></div>
     <div class="eyebrow" style="margin-top:12px">Superposición</div>
     <button type="button" class="ltoggle" data-chart aria-pressed="false"><span><b>Carta náutica</b><small>Profundidad, veriles, balizas, puertos y zonas restringidas</small></span><i></i></button>
-    <div class="chartlegend" id="chartlegend" hidden><div class="dbar"></div><div class="dlab"><span>0 m</span><span>5</span><span>10</span><span>20</span><span>50+ m</span></div><p>Orientativa: no sirve para navegar. Mira siempre los balizamientos de la playa.</p></div>
+    <div class="chartlegend" id="chartlegend" hidden><div class="dbar"></div><div class="dlab"><span>Poco fondo</span><span>Profundo</span></div><p class="dl2">Las líneas blancas son veriles (líneas de igual profundidad) con su cota en metros.</p><p>Orientativa: no sirve para navegar. Mira siempre los balizamientos de la playa.</p></div>
   </div>
   <button class="float glass locate" type="button" id="locbtn" aria-label="Mi ubicación"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
   <div class="float glass tooltip" id="tip" hidden></div>
@@ -313,8 +313,8 @@ function navNear(m) {
   const row = (x, tag) => `<a class="nc nav" href="${u(`/viento/${x.o.slug}/`)}"><div><b>${esc(x.o.name)}</b><small>${Math.round(x.d)} km · ${dir16(x.o.a.now.wd)} · ${tag}</small></div><div class="k"><span style="background:${col(x.o.a.now.ws)}">${r0(x.o.a.now.ws)} kn</span></div></a>`;
   let h = now.slice(0, 6).map(x => row(x, `<s class="okt">SE NAVEGA HASTA ${end(x.o)} H</s>`)).join('') + later.slice(0, 4).map(x => row(x, `<s class="okt later">DESDE ${H(x.o, x.o.a.today.best.a)} H</s>`)).join('');
   if (!h) {
-    const far = munis.filter(o => o !== m && o.a?.now?.ok).map(o => ({ o, d: dist(m, o) })).sort((a, b) => a.d - b.d)[0];
-    h = `<p class="nonav">Ahora no se navega en 20 km a la redonda${m.a.now.ok ? ' (salvo aquí)' : ''}.${far ? ` El más cercano con viento es <a href="${u(`/viento/${far.o.slug}/`)}">${esc(far.o.name)}</a>, a ${Math.round(far.d)} km (${r0(far.o.a.now.ws)} kn).` : ''}</p>`;
+    const far = munis.filter(o => o !== m && o.a?.now?.ok).map(o => ({ o, d: dist(m, o) })).filter(x => x.d <= 100).sort((a, b) => a.d - b.d)[0];
+    h = `<p class="nonav">Ahora no se navega en 20 km a la redonda${m.a.now.ok ? ' (salvo aquí)' : ''}.${far ? ` El más cercano con viento es <a href="${u(`/viento/${far.o.slug}/`)}">${esc(far.o.name)}</a>, a ${Math.round(far.d)} km (${r0(far.o.a.now.ws)} kn).` : ' Tampoco en 100 km: mira el <a href="' + u('/mapa-viento-espana/') + '">mapa de España</a> para ver dónde sopla.'}</p>`;
   }
   return `<div class="near navl">${h}</div>`;
 }

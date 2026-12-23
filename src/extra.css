@@ -198,7 +198,8 @@ h1.sec.big{font-size:40px;margin-top:12px}
 .ltoggle i::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--foam);transition:left .15s}
 .ltoggle.on{border-color:var(--cyan)}.ltoggle.on i{background:var(--cyan)}.ltoggle.on i::after{left:19px;background:#06141A}
 .chartlegend{margin-top:10px}.chartlegend[hidden]{display:none}
-.dbar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f3f0c4,#b9e3c6,#7fc7d9,#4a95c4,#2a5b9c)}
+.dbar{height:8px;border-radius:5px;background:linear-gradient(90deg,#d7301f,#f5a623,#e8e04a,#7cc16a,#2fa7b9,#2a5b9c)}
+.dl2{margin-top:6px!important}
 .dlab{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:9px;color:var(--mist);margin-top:4px}
 .chartlegend p{font-size:10.5px;color:var(--mist);margin-top:8px;line-height:1.4}
 .sattiles{filter:saturate(.9) brightness(.88)}

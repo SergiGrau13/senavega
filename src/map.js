@@ -19,7 +19,7 @@ const BASES = {
 };
 map.createPane('chart'); map.getPane('chart').style.zIndex = 420;
 const CHART = LF.layerGroup([
-  LF.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', { pane: 'chart', layers: 'emodnet:mean_multicolour', format: 'image/png', transparent: true, version: '1.1.1', opacity: .55, className: 'bathy', attribution: 'Batimetría <a href="https://emodnet.ec.europa.eu/en/bathymetry">EMODnet</a>' }),
+  LF.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', { pane: 'chart', layers: 'emodnet:mean_multicolour', format: 'image/png', transparent: true, version: '1.1.1', opacity: .42, className: 'bathy', attribution: 'Batimetría <a href="https://emodnet.ec.europa.eu/en/bathymetry">EMODnet</a>' }),
   LF.tileLayer.wms('https://ows.emodnet-bathymetry.eu/wms', { pane: 'chart', layers: 'emodnet:contours', format: 'image/png', transparent: true, version: '1.1.1', opacity: .9 }),
   LF.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { pane: 'chart', maxZoom: 18, attribution: 'Balizas © <a href="https://www.openseamap.org">OpenSeaMap</a>' })
 ]);
